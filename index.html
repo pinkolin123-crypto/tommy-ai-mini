@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rivo AI Mini</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    .box {
+      background: #1f2937;
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 30px;
+    }
+
+    input {
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: #6366f1;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #status {
+      margin-top: 20px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🎬 Rivo AI Mini</h1>
+    <p>AI Movie Recap Generator</p>
+
+    <div class="box">
+
+      <h2>Upload Movie</h2>
+
+      <input type="file" id="video" accept="video/*">
+
+      <button onclick="generateRecap()">
+        Generate Recap
+      </button>
+
+      <div id="status"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function generateRecap() {
+      const video = document.getElementById("video");
+      const status = document.getElementById("status");
+
+      if (!video.files.length) {
+        status.innerText = "⚠️ Video တစ်ခုရွေးပေးပါ";
+        return;
+      }
+
+      status.innerText = "⏳ Video ကို AI စစ်ဆေးနေပါတယ်...";
+    }
+  </script>
+
+</body>
+</html>
